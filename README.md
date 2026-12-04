@@ -8,7 +8,6 @@
 [![GUI](https://img.shields.io/badge/GUI-Tkinter%20(stdlib)-2C5E8A)](https://docs.python.org/3/library/tkinter.html)
 [![Tests](https://img.shields.io/badge/Tests-unittest%20(9%20passing)-2EA44F)](#-testing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F7DF1E)](LICENSE)
-[![Build Status](https://img.shields.io/badge/Build-TODO%20(No%20CI%20configured)-lightgrey)](#-roadmap)
 
 </div>
 
@@ -66,8 +65,6 @@ Inspired by the beginner **Christmas Lights** app challenge, it pairs a pure-Pyt
 ## 📸 Screenshots / Demo
 
 ![Christmas Lights Main Display](assets/screenshot-main.png)
-
-> **TODO:** Optionally add a multi-row screenshot (`assets/screenshot-multi-row.png`) or animated demo GIF (`assets/demo.gif`).
 
 ---
 
@@ -176,7 +173,7 @@ python3 -m unittest discover -s tests -v
 | `set_bulb_color(row, col, color)` | `(int, int, str) -> str` | Sets normalized `#RRGGBB` color for `(row, col)` |
 | `set_bulb_radius(row, col, radius)` | `(int, int, int) -> int` | Clamps circle radius to `12..52` px for `(row, col)` |
 | `is_bulb_brightened(row, col)` | `(int, int) -> bool` | Returns whether `(row, col)` is active on the current step |
-| `bulb_render_color(row, col)` | `(int, int, str) -> str` | Computes the rendered `#RRGGBB` fill blended against background `#0D1117` |
+| `bulb_render_color(row, col, background=...)` | `(int, int, str) -> str` | Computes the rendered `#RRGGBB` fill blended against `background` (`#0D1117` by default) |
 
 #### Color Utility Functions
 
@@ -204,10 +201,10 @@ print(blend_colors("#0D1117", "#FF2A2A", 0.5))
 - [x] Start / Stop toggle button and adjustable timer interval (`50–3000 ms`)
 - [x] Per-circle color picker, intensity slider, individual circle sizing, and `1–7` rows
 - [x] Add main application screenshot to `assets/`
-- [ ] **TODO:** Add a multi-row screenshot or demo GIF to `assets/`
 - [x] Add an MIT `LICENSE` file
-- [ ] **TODO:** Add GitHub Actions CI workflow for automated test runs (`xvfb-run` on Linux / macOS)
-- [ ] **TODO:** Optional preset patterns (wave, alternating, random sparkle) and save/load configuration
+- [ ] Add a multi-row screenshot or animated demo GIF to `assets/`
+- [ ] Add a GitHub Actions CI workflow for automated test runs
+- [ ] Add preset animation patterns (wave, alternating, sparkle) and save/load configuration
 
 ---
 
