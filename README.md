@@ -233,13 +233,6 @@ Please make sure `python3 -m unittest discover -s tests -v` passes before openin
 
 ---
 
-## 👤 Author / Contact
-
-- **Pabitra Lenka** — GitHub: [@pabitralenka07](https://github.com/pabitralenka07)
-- **TODO:** Add preferred contact links (website, LinkedIn, or email) if you want them public.
-
----
-
 ## 🙏 Acknowledgments
 
 - Inspired by the [App Ideas Collection — Christmas Lights](https://github.com/florinpop17/app-ideas) specification.
