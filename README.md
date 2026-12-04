@@ -27,8 +27,6 @@
 - [🗺️ Roadmap](#-roadmap)
 - [🤝 Contributing](#-contributing)
 - [📄 License](#-license)
-- [👤 Author / Contact](#-author--contact)
-- [🙏 Acknowledgments](#-acknowledgments)
 
 ---
 
@@ -230,10 +228,3 @@ Please make sure `python3 -m unittest discover -s tests -v` passes before openin
 ## 📄 License
 
 > **TODO:** No `LICENSE` file is currently present in this repository. Add a `LICENSE` file (for example, MIT License) and update the badge at the top of this README.
-
----
-
-## 🙏 Acknowledgments
-
-- Inspired by the [App Ideas Collection — Christmas Lights](https://github.com/florinpop17/app-ideas) specification.
-- Built with Python and Tkinter.
