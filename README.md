@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![GUI](https://img.shields.io/badge/GUI-Tkinter%20(stdlib)-2C5E8A)](https://docs.python.org/3/library/tkinter.html)
 [![Tests](https://img.shields.io/badge/Tests-unittest%20(9%20passing)-2EA44F)](#-testing)
-[![License](https://img.shields.io/badge/License-TODO-lightgrey)](#-license)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F7DF1E)](LICENSE)
 [![Build Status](https://img.shields.io/badge/Build-TODO%20(No%20CI%20configured)-lightgrey)](#-roadmap)
 
 </div>
@@ -65,13 +65,9 @@ Inspired by the beginner **Christmas Lights** app challenge, it pairs a pure-Pyt
 
 ## 📸 Screenshots / Demo
 
-> **TODO:** Add screenshots or a GIF recording of the running Tkinter window under an `assets/` folder (for example, `assets/demo.png` or `assets/demo.gif`) and update the placeholders below.
+![Christmas Lights Main Display](assets/screenshot-main.png)
 
-```markdown
-<!-- TODO: Replace with actual screenshot paths once captured -->
-![Main Display](assets/screenshot-main.png)
-![Multi-Row Display](assets/screenshot-multi-row.png)
-```
+> **TODO:** Optionally add a multi-row screenshot (`assets/screenshot-multi-row.png`) or animated demo GIF (`assets/demo.gif`).
 
 ---
 
@@ -80,7 +76,10 @@ Inspired by the beginner **Christmas Lights** app challenge, it pairs a pure-Pyt
 ```text
 Christmas-lights/
 ├── .gitignore                 # Excludes Python caches, virtualenvs, and macOS metadata
+├── LICENSE                    # MIT License
 ├── README.md                  # Project documentation
+├── assets/                    # Screenshots and visual assets
+│   └── screenshot-main.png    # Main application display screenshot
 ├── main.py                    # Application entry point (calls run_app())
 ├── app.py                     # Tkinter GUI, canvas renderer, and event handlers
 ├── lights_model.py            # Pure-Python light engine, config, and color math
@@ -204,8 +203,9 @@ print(blend_colors("#0D1117", "#FF2A2A", 0.5))
 - [x] Draw 7 colored circles in a row with timer-based intensity rippling
 - [x] Start / Stop toggle button and adjustable timer interval (`50–3000 ms`)
 - [x] Per-circle color picker, intensity slider, individual circle sizing, and `1–7` rows
-- [ ] **TODO:** Add screenshots / demo GIF to `assets/`
-- [ ] **TODO:** Add a `LICENSE` file (e.g., MIT)
+- [x] Add main application screenshot to `assets/`
+- [ ] **TODO:** Add a multi-row screenshot or demo GIF to `assets/`
+- [x] Add an MIT `LICENSE` file
 - [ ] **TODO:** Add GitHub Actions CI workflow for automated test runs (`xvfb-run` on Linux / macOS)
 - [ ] **TODO:** Optional preset patterns (wave, alternating, random sparkle) and save/load configuration
 
@@ -227,4 +227,4 @@ Please make sure `python3 -m unittest discover -s tests -v` passes before openin
 
 ## 📄 License
 
-> **TODO:** No `LICENSE` file is currently present in this repository. Add a `LICENSE` file (for example, MIT License) and update the badge at the top of this README.
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.

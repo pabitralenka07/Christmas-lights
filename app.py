@@ -38,8 +38,8 @@ class ChristmasLightsApp:
         self._bulb_hitboxes: list[tuple[int, int, float, float, float]] = []
 
         self.root.title("Christmas Lights")
-        self.root.minsize(760, 440)
-        self.root.geometry("920x620")
+        self.root.minsize(1020, 500)
+        self.root.geometry("1080x640")
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
 
         self._init_variables()
@@ -96,8 +96,8 @@ class ChristmasLightsApp:
         # Control panels below canvas
         panels = ttk.Frame(outer)
         panels.pack(fill=tk.X)
-        panels.columnconfigure(0, weight=1)
-        panels.columnconfigure(1, weight=1)
+        panels.columnconfigure(0, weight=1, uniform="panels")
+        panels.columnconfigure(1, weight=1, uniform="panels")
 
         self._build_display_controls(panels)
         self._build_bulb_editor(panels)
@@ -159,10 +159,10 @@ class ChristmasLightsApp:
             from_=MIN_ROWS,
             to=MAX_ROWS,
             textvariable=self.rows_var,
-            width=4,
+            width=3,
             command=self._on_rows_changed,
         )
-        rows_spin.pack(side=tk.LEFT, padx=(6, 16))
+        rows_spin.pack(side=tk.LEFT, padx=(4, 12))
         rows_spin.bind("<Return>", lambda _e: self._on_rows_changed())
         rows_spin.bind("<FocusOut>", lambda _e: self._on_rows_changed())
 
@@ -180,7 +180,7 @@ class ChristmasLightsApp:
             value="synced",
             variable=self.ripple_mode_var,
             command=self._on_ripple_mode_changed,
-        ).pack(side=tk.LEFT)
+        ).pack(side=tk.LEFT, padx=(0, 2))
 
     def _build_bulb_editor(self, parent: ttk.Frame) -> None:
         frame = ttk.LabelFrame(parent, text="Selected Circle (click any circle above)", padding=10)
@@ -197,10 +197,10 @@ class ChristmasLightsApp:
             from_=1,
             to=self.engine.rows,
             textvariable=self.sel_row_var,
-            width=4,
+            width=3,
             command=self._on_selector_changed,
         )
-        self.sel_row_spin.pack(side=tk.LEFT, padx=(4, 12))
+        self.sel_row_spin.pack(side=tk.LEFT, padx=(4, 10))
         self.sel_row_spin.bind("<Return>", lambda _e: self._on_selector_changed())
 
         ttk.Label(selector_row, text="Circle (1–7):").pack(side=tk.LEFT)
@@ -209,31 +209,33 @@ class ChristmasLightsApp:
             from_=1,
             to=COLS_PER_ROW,
             textvariable=self.sel_col_var,
-            width=4,
+            width=3,
             command=self._on_selector_changed,
         )
-        self.sel_col_spin.pack(side=tk.LEFT, padx=(4, 12))
+        self.sel_col_spin.pack(side=tk.LEFT, padx=(4, 10))
         self.sel_col_spin.bind("<Return>", lambda _e: self._on_selector_changed())
 
         # Color swatch & chooser button
         self.color_swatch = tk.Canvas(selector_row, width=24, height=20, highlightthickness=1, highlightbackground="#888")
-        self.color_swatch.pack(side=tk.LEFT, padx=(4, 6))
+        self.color_swatch.pack(side=tk.LEFT, padx=(2, 6))
         self.color_swatch.bind("<Button-1>", lambda _e: self._pick_color())
 
-        ttk.Button(selector_row, text="Choose Color…", command=self._pick_color).pack(side=tk.LEFT)
+        ttk.Button(selector_row, text="Choose Color…", width=14, command=self._pick_color).pack(side=tk.LEFT)
 
         # Circle size slider
         ttk.Label(frame, text="Circle Size (px):").grid(row=1, column=0, sticky="w", pady=4)
+        self.radius_label = ttk.Label(frame, text=f"{self.engine.bulbs[0][0].radius} px", width=7, anchor="e")
+        self.radius_label.grid(row=1, column=2, sticky="e")
+
         self.radius_scale = ttk.Scale(
             frame,
             from_=MIN_RADIUS,
             to=MAX_RADIUS,
             orient=tk.HORIZONTAL,
-            command=self._on_radius_scale,
         )
+        self.radius_scale.set(self.engine.bulbs[0][0].radius)
+        self.radius_scale.configure(command=self._on_radius_scale)
         self.radius_scale.grid(row=1, column=1, sticky="ew", padx=8)
-        self.radius_label = ttk.Label(frame, text=f"{self.engine.bulbs[0][0].radius} px", width=7, anchor="e")
-        self.radius_label.grid(row=1, column=2, sticky="e")
 
         # Quick color swatches
         swatches_row = ttk.Frame(frame)
@@ -484,6 +486,19 @@ class ChristmasLightsApp:
                     outline="",
                 )
 
+        # Selection indicator ring (drawn behind the socket cap so it never cuts across it)
+        if row == self.selected_row and col == self.selected_col:
+            sel_r = radius + 6
+            self.canvas.create_oval(
+                cx - sel_r,
+                cy - sel_r,
+                cx + sel_r,
+                cy + sel_r,
+                outline=SELECTION_RING_COLOR,
+                dash=(4, 3),
+                width=1.5,
+            )
+
         # Socket cap above circle
         cap_w = max(5, radius * 0.28)
         cap_h = max(6, radius * 0.26)
@@ -527,19 +542,6 @@ class ChristmasLightsApp:
             fill=hl_color,
             outline="",
         )
-
-        # Selection indicator ring
-        if row == self.selected_row and col == self.selected_col:
-            sel_r = radius + 6
-            self.canvas.create_oval(
-                cx - sel_r,
-                cy - sel_r,
-                cx + sel_r,
-                cy + sel_r,
-                outline=SELECTION_RING_COLOR,
-                dash=(4, 3),
-                width=1.5,
-            )
 
     def _on_close(self) -> None:
         self._cancel_timer()
